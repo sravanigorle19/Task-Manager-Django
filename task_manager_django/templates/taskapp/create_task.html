@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Create Task</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#f0f2f5}
+nav{background:#1a73e8;padding:14px 24px}
+nav h1{color:#fff;font-size:20px}
+.container{max-width:600px;margin:40px auto;background:#fff;border-radius:12px;padding:32px;box-shadow:0 2px 12px rgba(0,0,0,.1)}
+h2{margin-bottom:24px;color:#333}
+label{display:block;margin-bottom:6px;font-size:13px;font-weight:600;color:#555}
+input,select,textarea{width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:7px;font-size:14px;margin-bottom:18px}
+textarea{height:80px;resize:vertical}
+.btn{padding:11px 24px;background:#1a73e8;color:#fff;border:none;border-radius:7px;cursor:pointer;font-size:14px}
+.back{color:#1a73e8;text-decoration:none;font-size:14px;display:inline-block;margin-bottom:16px}
+</style></head>
+<body>
+<nav><h1>📋 Task Manager</h1></nav>
+<div class="container">
+  <a href="/" class="back">← Back to Dashboard</a>
+  <h2>Create New Task</h2>
+  <form method="post">{% csrf_token %}
+    <label>Title *</label>
+    <input type="text" name="title" required placeholder="Task title">
+    <label>Description</label>
+    <textarea name="description" placeholder="Task details..."></textarea>
+    <label>Priority</label>
+    <select name="priority">
+      <option value="low">Low</option>
+      <option value="medium" selected>Medium</option>
+      <option value="high">High</option>
+    </select>
+    <label>Status</label>
+    <select name="status">
+      <option value="pending" selected>Pending</option>
+      <option value="in_progress">In Progress</option>
+      <option value="done">Done</option>
+    </select>
+    <label>Due Date</label>
+    <input type="date" name="due_date">
+    <button type="submit" class="btn">Create Task</button>
+  </form>
+</div>
+</body></html>
